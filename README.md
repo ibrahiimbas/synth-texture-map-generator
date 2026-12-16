@@ -170,7 +170,6 @@ Presets store how the maps look. Export choices (filter mode, format, which maps
   3. Generate. The normal map is stored as `_NormalMap` (and the mask as `_MaskTex`) in the sprite's *Secondary Textures*. You can check them in the Sprite Editor.
   4. In your scene, use a 2D Renderer, make sure the sprite uses a Sprite-Lit material, and turn on **Use Normal Map** on the **Light 2D**. For the mask, use a Light 2D blend style that uses the mask (the red channel is used).
 
-![2D sprite lighting](Documentation~/Images/sprite-2d.gif)
 
 ### Batch generation
 

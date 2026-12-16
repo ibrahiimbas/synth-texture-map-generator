@@ -1,8 +1,14 @@
+<div align="center">
+
 # Synth Texture Map Generator
+
+**Turn one texture into a PBR map set — live preview, one-click export, no external tools.**
 
 Generate **normal, smoothness / roughness, occlusion and metallic maps** from a single texture, without leaving the Unity Editor. Tweak the settings with a **live lit preview**, then export the maps next to your source texture with one click.
 
-Built for **URP (2D and 3D)**, and works especially well with stylized, hand-painted and pixel art textures.
+Designed with URP (2D and 3D) in mind, and works especially well with stylized, hand-painted and pixel art textures.
+
+</div>
 
 ![Synth Texture Map Generator](Documentation~/Images/hero.gif)
 
@@ -36,9 +42,11 @@ Built for **URP (2D and 3D)**, and works especially well with stylized, hand-pai
 
 ## Requirements
 
-- Unity 2022.3 or newer <!-- Keep in sync with package.json -->
+- Unity 2022.3 or newer
 - Tested with Unity 2022.3.62f2 and Unity 6000.3.11f1
-- URP is only needed for the optional *Create URP Lit material* feature and for 2D lights.
+- Works in Built-in, URP, and HDRP. URP is only required for the optional
+  *Create URP Lit material* feature and for the sprite secondary textures
+  used by 2D lights.
 
 ## Installation
 

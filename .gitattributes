@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# Code
+*.cs text diff=csharp
+*.shader text
+*.hlsl text
+*.cginc text
+*.json text
+*.asmdef text
+*.md text
+
+# Unity YAML
+*.meta text
+*.asset text
+*.mat text
+
+# Visuals (Documentation~)
+*.png binary
+*.jpg binary
+*.gif binary

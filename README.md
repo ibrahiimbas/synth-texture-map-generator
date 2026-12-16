@@ -2,7 +2,7 @@
 
 # Synth Texture Map Generator
 
-**Turn one texture into a PBR map set — live preview, one-click export, no external tools.**
+**Turn one texture into a PBR map set. Live preview, one-click export, no external tools.**
 
 Generate **normal, smoothness / roughness, occlusion and metallic maps** from a single texture, without leaving the Unity Editor. Tweak the settings with a **live lit preview**, then export the maps next to your source texture with one click.
 

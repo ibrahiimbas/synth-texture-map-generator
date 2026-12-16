@@ -1,6 +1,9 @@
 <div align="center">
 
-# Synth Texture Map Generator
+  <h1>
+    <img src="Documentation~/synth-logo.png" alt="Logo" width="80" align="absmiddle" />
+    &nbsp;Synth Texture Map Generator
+  </h1>
 
 **Turn one texture into a PBR map set. Live preview, one-click export, no external tools.**
 

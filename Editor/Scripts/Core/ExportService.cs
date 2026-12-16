@@ -155,13 +155,14 @@ namespace Synth.TexMapGen
             File.WriteAllBytes(path, bytes);
         }
 
-        public static void SetImport(OutputSettings o, PlannedFile f)
+        /// <summary>
+        /// Applies the tool's import settings to an importer. Called from the postprocessor
+        /// during the initial import (Unity saves the importer automatically afterwards).
+        /// Not called anywhere else.
+        /// </summary>
+        internal static void ApplyImportSettings(TextureImporter ti, OutputSettings o, MapKind kind)
         {
-            var ti = AssetImporter.GetAtPath(f.path) as TextureImporter;
-            if (ti == null)
-                return;
-
-            bool isNormal = f.kind == MapKind.Normal;
+            bool isNormal = kind == MapKind.Normal;
             ti.textureType = isNormal ? TextureImporterType.NormalMap : TextureImporterType.Default;
 
             if (!isNormal)
@@ -169,11 +170,13 @@ namespace Synth.TexMapGen
 
             if (isNormal)
             {
+                // Normal maps are data. The alpha channel (only kept when keepAlpha is on) is not transparency.
                 ti.alphaSource = o.keepAlpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
                 ti.alphaIsTransparency = false;
             }
-            else if (f.kind == MapKind.Packed)
+            else if (kind == MapKind.Packed)
             {
+                // Smoothness lives in alpha. It is data, not transparency.
                 ti.alphaSource = TextureImporterAlphaSource.FromInput;
                 ti.alphaIsTransparency = false;
             }
@@ -184,11 +187,10 @@ namespace Synth.TexMapGen
             }
             else
             {
+                // No alpha to keep: don't carry a stale FromInput over from a previous import.
                 ti.alphaSource = TextureImporterAlphaSource.None;
             }
 
-            // Grayscale data maps stored with the default block compression can show
-            // green / magenta tints in smooth gradients. High quality or none avoids that.
             switch (o.compression)
             {
                 case OutputCompression.HighQuality:
@@ -202,7 +204,6 @@ namespace Synth.TexMapGen
 
             ti.wrapMode = o.tileable ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
             ti.filterMode = o.filterMode;
-            ti.SaveAndReimport();
         }
     }
 }

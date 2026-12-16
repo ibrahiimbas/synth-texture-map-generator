@@ -95,15 +95,28 @@ namespace Synth.TexMapGen
 
             if (written.Count > 0)
             {
+                // Register each file with the postprocessor so it applies the import settings
+                // during the initial import. Each file is imported once instead of twice.
+                foreach (var f in written)
+                    PendingImports.Register(f.path, f.kind, _o);
+
                 AssetDatabase.StartAssetEditing();
                 try
                 {
                     foreach (var f in written)
                         AssetDatabase.ImportAsset(f.path, ImportAssetOptions.ForceUpdate);
+                }
+                finally
+                {
+                    AssetDatabase.StopAssetEditing();
+                    PendingImports.Clear(); // safety: anything the postprocessor did not consume
+                }
 
-                    foreach (var f in written)
-                        ExportService.SetImport(_o, f);
-
+                // Files are in the AssetDatabase now with their import settings applied.
+                // Apply can find every map via LoadAssetAtPath.
+                AssetDatabase.StartAssetEditing();
+                try
+                {
                     var applied = ProjectIntegration.Apply(_o, _s, written);
                     _statMaterials = applied.Materials;
                     _statSecondary = applied.Secondary;

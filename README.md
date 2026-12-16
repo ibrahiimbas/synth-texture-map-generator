@@ -55,7 +55,8 @@ Built for **URP (2D and 3D)**, and works especially well with stylized, hand-pai
    ```
 
 <p align="center">
-  <img src="Documentation~/git_install_gif.gif" alt="Installing" />
+  <img src="Documentation~/git_install_gif.gif" alt="Installing" /><br>
+  <em>Installing via Git URL</em>
 </p>
 
 
@@ -82,7 +83,10 @@ You can also add this line to `Packages/manifest.json`:
 
 ## The window
 
-![Window overview](Documentation~/Images/window.png)
+<p align="center">
+  <img src="Documentation~/window_overview_01.gif" alt="Window_Overview" /><br>
+  <em>Main Window Overview</em>
+</p>
 
 | Area | What it does |
 | --- | --- |
@@ -118,8 +122,16 @@ Presets store how the maps look. Export choices (filter mode, format, which maps
 - **Before / After:** saves the current look. Left of the divider is the saved image, right is live.
 - **Preview quality** can be lowered for slower computers.
 
-![Lit preview](Documentation~/Images/lit-preview.gif)
-![Before and after](Documentation~/Images/before-after.gif)
+<p align="center">
+  <img src="Documentation~/window_overview_02.gif" alt="Preview" width="700"/><br>
+  <em>3D Lit Preview</em>
+</p>
+
+<p align="center">
+  <img src="Documentation~/before_after.gif" alt="Before/After" width="700"/><br>
+  <em>Before / After</em>
+</p>
+
 
 ### Export settings
 

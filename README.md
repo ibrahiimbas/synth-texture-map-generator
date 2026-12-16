@@ -89,7 +89,7 @@ You can also add this line to `Packages/manifest.json`:
   <em>Quick start</em>
 </p>
 
-## The window
+## Layout
 
 <p align="center">
   <img src="Documentation~/window_overview_01.gif" alt="Window_Overview" /><br>

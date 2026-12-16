@@ -79,7 +79,10 @@ You can also add this line to `Packages/manifest.json`:
 3. Pick a preset and adjust the settings while watching the preview.
 4. Press **Generate**. The maps are created next to your texture, for example `Brick_Normal.png`.
 
-![Quick start](Documentation~/Images/quick-start.gif)
+<p align="center">
+  <img src="Documentation~/quick_start.gif" alt="Preview" width="640"/><br>
+  <em>Quick start</em>
+</p>
 
 ## The window
 

@@ -1,2 +1,180 @@
-# synth-texture-map-generator
-Generate normal, smoothness/roughness, occlusion and metallic maps from a single texture inside the Unity Editor, with a live lit preview. Works with URP 2D and 3D.
+# Synth Texture Map Generator
+
+Generate **normal, smoothness / roughness, occlusion and metallic maps** from a single texture, without leaving the Unity Editor. Tweak the settings with a **live lit preview**, then export the maps next to your source texture with one click.
+
+Built for **URP (2D and 3D)**, and works especially well with stylized, hand-painted and pixel art textures.
+
+![Synth Texture Map Generator](Documentation~/Images/hero.gif)
+
+<p>
+  <img alt="Unity 2022.3+" src="https://img.shields.io/badge/Unity-2022.3%2B-black?logo=unity">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue">
+</p>
+
+---
+
+## Features
+
+- **Maps from one texture:** normal, smoothness (or roughness), ambient occlusion, an optional height map and a URP-ready **Metallic + Smoothness** packed map.
+- **Live lit preview:** see the result lit on a plane, sphere, cube, cylinder, capsule or torus. Drag to move the light, right-drag to rotate, or turn on slow auto-rotate.
+- **Before / After:** save the current look and compare it with your changes using a draggable divider.
+- **Presets:** built-in starting points (Wood, Metal, Stone, Concrete, Stylized) and your own presets, saved as plain JSON files you can share with your team.
+- **Pixel art friendly:** small sprites automatically start with Point filtering and no compression, and the preview shows real pixels.
+- **Batch generation:** select several textures (or a folder) in the Project window and generate them all with the same settings.
+- **Use the maps right away:**
+  - Create or update a **URP Lit material** with the maps assigned.
+  - Assign the normal map (and an optional mask) as **Sprite secondary textures** for URP 2D lights.
+- **Safe exports:** the output is never larger than the source texture, existing files are only overwritten after you confirm, and references in your materials stay intact.
+- **Light on memory:** maps are generated one at a time, so large textures stay manageable.
+- **Pipeline independent tool:** the editor tool itself does not depend on a render pipeline. Only the optional material creation needs URP.
+
+## Requirements
+
+- Unity 2022.3 or newer <!-- Keep in sync with package.json -->
+- Tested with Unity 2022.3.62f2 and Unity 6000.3.11f1
+- URP is only needed for the optional *Create URP Lit material* feature and for 2D lights.
+
+## Installation
+
+### Option 1: Package Manager (Git URL)
+
+1. Make sure [Git](https://git-scm.com/downloads) is installed on your computer. Unity needs it for Git packages.
+2. In Unity, open **Window > Package Manager**.
+3. Click **+** and choose **Add package from git URL...**
+4. Enter:
+
+   ```
+   https://github.com/ibrahiimbas/synth-texture-map-generator.git
+   ```
+
+   To install a specific version, add its tag:
+
+   ```
+   https://github.com/ibrahiimbas/synth-texture-map-generator.git#1.0.0
+   ```
+
+![Add package from git URL](Documentation~/Images/install.png)
+
+You can also add this line to `Packages/manifest.json`:
+
+```json
+"com.synth.texmapgen": "https://github.com/ibrahiimbas/synth-texture-map-generator.git#1.0.0"
+```
+
+### Option 2: Download
+
+1. Download the source `.zip` of the version you want from the [Releases](../../releases) page and unzip it.
+2. In Unity open **Window > Package Manager**, click **+** and choose **Add package from disk...**
+3. Select the `package.json` file in the unzipped folder.
+
+## Quick start
+
+1. Open **Tools > Synth > Texture Map Generator** (or right-click a texture and choose **Synth > Generate Texture Maps**).
+2. Select a texture in the Project window, or drop one onto the preview. It can be an albedo, base color or diffuse texture.
+3. Pick a preset and adjust the settings while watching the preview.
+4. Press **Generate**. The maps are created next to your texture, for example `Brick_Normal.png`.
+
+![Quick start](Documentation~/Images/quick-start.gif)
+
+## The window
+
+![Window overview](Documentation~/Images/window.png)
+
+| Area | What it does |
+| --- | --- |
+| **Top bar** | Source texture, preset menu, saving your own presets. |
+| **Left panel** | Collapsible sections for every map. The checkbox in a section header decides whether that map is exported, **Show** displays that map in the preview. |
+| **Preview** | Lit view and the individual maps, shape, tiling, light and environment settings, Before / After. |
+| **Bottom bar** | Summary of what will be created and the **Generate** button. |
+
+### Settings
+
+- **Base detail:** every map is built from this shared grayscale detail. Choose which channel to read (luminance, R, G or B), then blur, contrast and brightness.
+- **Normal:** strength, and *Flip Y* under *Advanced*. Unity expects the default (off).
+- **Smoothness / Roughness:** min, max, curve, invert, and an option to export roughness instead of smoothness.
+- **Occlusion:** radius and intensity.
+- **Metallic (URP):** metallic value, optionally masked by the surface detail (with threshold, softness and invert). When enabled, a packed map is exported with **Metallic in RGB and Smoothness in alpha**, ready for the Metallic Map slot of URP Lit.
+
+### Presets
+
+Open the preset menu in the top bar. **Built-in** presets are starting points, not physically accurate materials. To save your own, press **Save preset...**, type a name and save.
+
+Custom presets are JSON files:
+
+- When the tool is installed from Git or the Package Manager: `Assets/SynthTexMapGen/Presets`
+- When the tool folder is copied into `Assets`: the `Presets` folder next to the tool's `Editor` folder
+
+Presets store how the maps look. Export choices (filter mode, format, which maps to export) are not part of a preset.
+
+### Preview
+
+- **Lit** shows your texture with the maps that are switched on. Maps that are off are ignored, and the caption in the preview tells you what takes part.
+- **Left drag** moves the light, **right drag** rotates 3D shapes, **double-click** resets the view.
+- **Environment:** Dark, Studio, Sky, or the ambient settings of the open scene.
+- **Before / After:** saves the current look. Left of the divider is the saved image, right is live.
+- **Preview quality** can be lowered for slower computers.
+
+![Lit preview](Documentation~/Images/lit-preview.gif)
+![Before and after](Documentation~/Images/before-after.gif)
+
+### Export settings
+
+| Setting | Notes |
+| --- | --- |
+| **Resolution** | Source size or smaller. The output is never larger than the source. |
+| **Power of two** | Rounds down, never enlarges. |
+| **Filter mode** | Applied to the generated textures. |
+| **Format** | PNG or TGA. |
+| **Compression** | *High quality* or *None* avoids green or magenta tints that block compression can add to gray data maps. |
+| **Tileable** | Wraps the edges when computing the maps, so tiling textures stay seamless. |
+| **Naming** | Template with `{name}` (source file name) and `{map}` (Normal, Smoothness, ...). |
+| **Keep source alpha** | Copies the transparency of the source into the maps (not into the packed map). |
+
+### Use in project
+
+- **Create URP Lit material:** creates (or updates) `<name>_Material.mat` next to the texture and assigns base map, normal, occlusion and the packed metallic map. URP Lit has no slot for a separate smoothness map, so turn on *Metallic (URP)* to get smoothness into the material.
+- **Sprite secondary textures (2D):**
+  1. Import the source texture with **Texture Type: Sprite (2D and UI)**.
+  2. Turn on *Sprite secondary textures* in the **Use in project** section. Optionally pick a mask map.
+  3. Generate. The normal map is stored as `_NormalMap` (and the mask as `_MaskTex`) in the sprite's *Secondary Textures*. You can check them in the Sprite Editor.
+  4. In your scene, use a 2D Renderer, make sure the sprite uses a Sprite-Lit material, and turn on **Use Normal Map** on the **Light 2D**. For the mask, use a Light 2D blend style that uses the mask (the red channel is used).
+
+![2D sprite lighting](Documentation~/Images/sprite-2d.gif)
+
+### Batch generation
+
+Select several textures, or a folder, in the Project window. The **Generate** button shows how many textures will be processed. A progress bar with a cancel button appears for batches, and generated maps (for example `*_Normal`) are skipped automatically.
+
+### Pixel art
+
+When the source is a Sprite up to 256 pixels or already uses Point filtering, the tool starts with **Point** filtering and **no compression**. A note appears in *Export settings*. You can change both at any time.
+
+## Good to know
+
+- The maps are **estimated from the brightness of your texture**. This works very well for stylized, hand-painted and pixel art textures. For photorealistic materials, scanned or baked maps will be more accurate.
+- The tool does not look at your 3D model. Maps like curvature or edge wear that depend on mesh geometry are not part of it.
+- A texture with baked-in shadows or lighting will also produce those shadows in the maps. Adjust *Base detail* (blur, contrast, channel) to reduce that.
+- Generating large textures can take a few seconds, mostly for saving and importing. The result window shows how long it took.
+
+## Troubleshooting
+
+**Green or magenta patches on materials**
+Set *Compression* to *High quality* or *None* in *Export settings* and generate again.
+
+**The lit preview looks different from my material**
+The preview is a quick approximation, not a copy of URP Lit. Use it to judge the maps, then check the final result on your material.
+
+**The sprite does not react to 2D lights**
+Check that the texture is imported as a Sprite, that the normal map was exported, that the sprite uses a Sprite-Lit material and that **Use Normal Map** is on in the Light 2D.
+
+**Nothing happens when I press Generate**
+Turn on at least one map in the left panel. The bottom bar always shows what will be exported.
+
+## Contributing and support
+
+Bug reports and ideas are welcome. Please open an [issue](../../issues) and include your Unity version, render pipeline and the Console output if there is any.
+
+## License
+
+[MIT](LICENSE) © İbrahim Emre Baş ([ibrahiimbas](https://github.com/ibrahiimbas))

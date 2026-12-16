@@ -6,10 +6,15 @@ Built for **URP (2D and 3D)**, and works especially well with stylized, hand-pai
 
 ![Synth Texture Map Generator](Documentation~/Images/hero.gif)
 
-<p>
+<p align="center">
   <img alt="Unity 2022.3+" src="https://img.shields.io/badge/Unity-2022.3%2B-black?logo=unity">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green">
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue">
+</p>
+
+<p align="center">
+  <a href="#installation">Install</a> ·
+  <a href="#quick-start">Getting Started</a>
 </p>
 
 ---

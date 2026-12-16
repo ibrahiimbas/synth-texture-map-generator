@@ -10,7 +10,6 @@ Designed with URP (2D and 3D) in mind, and works especially well with stylized, 
 
 </div>
 
-![Synth Texture Map Generator](Documentation~/Images/hero.gif)
 
 <p align="center">
   <img alt="Unity 2022.3+" src="https://img.shields.io/badge/Unity-2022.3%2B-black?logo=unity">

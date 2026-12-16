@@ -54,7 +54,10 @@ Built for **URP (2D and 3D)**, and works especially well with stylized, hand-pai
    https://github.com/ibrahiimbas/synth-texture-map-generator.git#1.0.0
    ```
 
-![Add package from git URL](Documentation~/Images/install.png)
+<p align="center">
+  <img src="Documentation~/git_install_gif.gif" alt="Installing" />
+</p>
+
 
 You can also add this line to `Packages/manifest.json`:
 

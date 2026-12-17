@@ -103,7 +103,7 @@ You can also add this line to `Packages/manifest.json`:
 "com.synth.texmapgen": "https://github.com/ibrahiimbas/synth-texture-map-generator.git#1.0.0"
 ```
 
-### Option 2: Download
+### Option 3: Download
 
 1. Download the source `.zip` of the version you want from the [Releases](../../releases) page and unzip it.
 2. In Unity open **Window > Package Manager**, click **+** and choose **Add package from disk...**

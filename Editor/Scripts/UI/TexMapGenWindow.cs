@@ -138,7 +138,24 @@ namespace Synth.TexMapGen
         [MenuItem("Assets/Synth/Generate Texture Maps", false, 2000)]
         static void OpenFromAssets()
         {
-            Open();
+            var w = GetWindow<TexMapGenWindow>("Synth Texture Maps");
+            w.minSize = new Vector2(900, 600);
+
+            // Explicit user action: "open the tool on this texture". GetWindow returns an
+            // already-open window without calling OnEnable, so update the source here.
+            // Clicking a texture in the Project window (without this menu) still does NOT
+            // change the source - only this menu, the ObjectField and drag and drop do.
+            if (Selection.activeObject is Texture2D t)
+            {
+                w._source = t;
+                w._dirty = true;
+                w._mapsReady = false;
+            }
+
+            // Also refresh the batch list: if several textures were selected, Generate (N)
+            // will process all of them, with the active one shown in the preview.
+            w.RefreshBatch();
+            w.Repaint();
         }
 
         [MenuItem("Assets/Synth/Generate Texture Maps", true)]
@@ -160,7 +177,18 @@ namespace Synth.TexMapGen
             _presetModified = JsonUtility.ToJson(_s) != _presetSnapshot;
 
             _lastRotTime = EditorApplication.timeSinceStartup;
-            OnSelection();
+
+            // Take the current Project selection as the initial source on first open.
+            // After that the source only changes when the user picks one explicitly,
+            // so browsing the Project window does not overwrite the tool's source.
+            if (_source == null && Selection.activeObject is Texture2D t)
+            {
+                _source = t;
+                _dirty = true;
+                _mapsReady = false;
+            }
+
+            RefreshBatch();
         }
 
         void OnDisable()
@@ -194,14 +222,17 @@ namespace Synth.TexMapGen
 
         void OnSelection()
         {
-            if (Selection.activeObject is Texture2D t && t != _source)
+            // Only Project selections with textures or folders should update the batch.
+            // Selecting a GameObject in the Hierarchy must not clear a batch that came from a drop.
+            bool relevant = false;
+            foreach (var o in Selection.objects)
             {
-                _source = t;
-                _dirty = true;
-                _mapsReady = false;
+                if (o is Texture2D || o is DefaultAsset) { relevant = true; break; }
             }
 
-            RefreshBatch();
+            if (relevant)
+                RefreshBatch();
+
             Repaint();
         }
 

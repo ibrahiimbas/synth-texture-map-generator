@@ -22,13 +22,25 @@ namespace Synth.TexMapGen
 
                 if (AssetDatabase.IsValidFolder(path))
                 {
-                    // Only paths are collected (no texture is loaded), so selecting a big folder stays cheap.
                     foreach (string g in AssetDatabase.FindAssets("t:Texture2D", new[] { path }))
                         AddBatchPath(AssetDatabase.GUIDToAssetPath(g));
                 }
                 else if (AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(Texture2D))
                 {
                     AddBatchPath(path);
+                }
+            }
+
+            // Entering batch mode: point the preview at the first texture of the batch so the
+            // source always belongs to the batch while in batch mode.
+            if (_batchPaths.Count >= 2)
+            {
+                var first = AssetDatabase.LoadAssetAtPath<Texture2D>(_batchPaths[0]);
+                if (first != null && first != _source)
+                {
+                    _source = first;
+                    _dirty = true;
+                    _mapsReady = false;
                 }
             }
         }
@@ -43,11 +55,10 @@ namespace Synth.TexMapGen
             _batchPaths.Add(path);
         }
 
-        /// <summary>How many textures Generate will process: the whole selection when several are selected, otherwise one.</summary>
+        /// <summary>How many textures Generate will process: the whole Project selection when several are selected, otherwise the source shown in the preview.</summary>
         int BatchCount()
         {
-            if (_source == null || _batchPaths.Count < 2) return 1;
-            return _batchPathSet.Contains(AssetDatabase.GetAssetPath(_source)) ? _batchPaths.Count : 1;
+            return _batchPaths.Count >= 2 ? _batchPaths.Count : 1;
         }
 
         bool EnsurePreviewSource()
@@ -97,7 +108,8 @@ namespace Synth.TexMapGen
         void AutoPickPixelArtDefaults(TextureImporter imp)
         {
             if (_srcTex == null) return;
-            if (_userChangedPixelSettings) return; // the user picked a filter / compression, don't override it
+            if (_userChangedPixelSettings) return;
+            if (_batchPaths.Count >= 2) return; // batch mode: settings are user-controlled, don't auto-switch
 
             bool pixelArt = SourceLoader.LooksLikePixelArt(imp, _srcTex.width, _srcTex.height);
 
@@ -134,26 +146,57 @@ namespace Synth.TexMapGen
             if (e.type != EventType.DragUpdated && e.type != EventType.DragPerform) return;
             if (!r.Contains(e.mousePosition)) return;
 
-            Texture2D tex = null;
+            // Collect every texture from the drop: single textures and every texture inside dropped folders.
+            var dropped = new List<string>();
+            var seen = new HashSet<string>();
+
             foreach (var o in DragAndDrop.objectReferences)
             {
                 if (o is Texture2D t)
                 {
-                    tex = t;
-                    break;
+                    string p = AssetDatabase.GetAssetPath(t);
+                    if (!string.IsNullOrEmpty(p) && seen.Add(p))
+                        dropped.Add(p);
+                }
+                else if (o is DefaultAsset folder)
+                {
+                    string path = AssetDatabase.GetAssetPath(folder);
+                    if (string.IsNullOrEmpty(path) || !AssetDatabase.IsValidFolder(path)) continue;
+
+                    foreach (string g in AssetDatabase.FindAssets("t:Texture2D", new[] { path }))
+                    {
+                        string p = AssetDatabase.GUIDToAssetPath(g);
+                        if (string.IsNullOrEmpty(p) || !seen.Add(p)) continue;
+                        if (ExportService.IsGeneratedMapName(Path.GetFileNameWithoutExtension(p))) continue;
+                        if (dropped.Count >= MaxBatch) break;
+                        dropped.Add(p);
+                    }
                 }
             }
 
-            if (tex == null) return;
+            if (dropped.Count == 0) return;
 
             DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
+
             if (e.type == EventType.DragPerform)
             {
                 DragAndDrop.AcceptDrag();
-                _source = tex;
+
+                // Fill the batch from the drop. Preview shows the first texture.
+                _batchPaths.Clear();
+                _batchPathSet.Clear();
+                foreach (string p in dropped)
+                {
+                    if (_batchPaths.Count >= MaxBatch) break;
+                    _batchPathSet.Add(p);
+                    _batchPaths.Add(p);
+                }
+
+                _source = AssetDatabase.LoadAssetAtPath<Texture2D>(dropped[0]);
                 _dirty = true;
                 _mapsReady = false;
             }
+
             e.Use();
         }
     }

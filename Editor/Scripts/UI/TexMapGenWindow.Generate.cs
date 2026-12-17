@@ -252,7 +252,7 @@ void ShowResult(int ok, int failed, bool cancelled, List<PlannedFile> written)
 
         void GenerateSelection()
         {
-            if (BatchCount() > 1)
+            if (_batchPaths.Count >= 2)
                 GenerateAssets(new List<string>(_batchPaths));
             else if (_source != null)
                 GenerateAssets(new List<string> { AssetDatabase.GetAssetPath(_source) });

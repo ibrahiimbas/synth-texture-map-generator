@@ -24,13 +24,46 @@ namespace Synth.TexMapGen
             {
                 _dirty = true;
                 _mapsReady = false;
+
+                // Picking a source directly leaves batch mode.
+                _batchPaths.Clear();
+                _batchPathSet.Clear();
             }
 
             GUILayout.Space(10);
 
             EditorGUILayout.BeginVertical();
             GUILayout.Label(new GUIContent("Source texture", "Albedo, Base Color or Diffuse. Any color texture works."), _miniGray);
-            GUILayout.Label(_source != null ? _source.name : "None selected", EditorStyles.boldLabel);
+
+            if (_batchPaths.Count >= 2)
+            {
+                // Batch mode: a dropdown to pick which texture the preview shows.
+                // Generate still processes every texture in the batch; the dropdown only changes the preview.
+                var labels = new List<string>();
+                int currentIndex = 0;
+                string currentPath = _source != null ? AssetDatabase.GetAssetPath(_source) : null;
+
+                for (int i = 0; i < _batchPaths.Count; i++)
+                {
+                    labels.Add(Path.GetFileNameWithoutExtension(_batchPaths[i]));
+                    if (_batchPaths[i] == currentPath) currentIndex = i;
+                }
+
+                int newIndex = EditorGUILayout.Popup(currentIndex, labels.ToArray(), GUILayout.Width(160));
+                if (newIndex != currentIndex && newIndex >= 0 && newIndex < _batchPaths.Count)
+                {
+                    _source = AssetDatabase.LoadAssetAtPath<Texture2D>(_batchPaths[newIndex]);
+                    _dirty = true;
+                    _mapsReady = false;
+                }
+
+                GUILayout.Label($"Previewing {currentIndex + 1} of {_batchPaths.Count} · Generate processes all {_batchPaths.Count}", _miniGray);
+            }
+            else
+            {
+                GUILayout.Label(_source != null ? _source.name : "None selected", EditorStyles.boldLabel);
+            }
+
             GUILayout.Label(SourceInfoLine(), _miniGray);
 
             EditorGUILayout.BeginHorizontal();

@@ -16,8 +16,13 @@ Designed with URP (2D and 3D) in mind, and works especially well with stylized, 
 
 <p align="center">
   <img alt="Unity 2022.3+" src="https://img.shields.io/badge/Unity-2022.3%2B-black?logo=unity">
+  <a href="https://openupm.com/packages/com.synth.texmapgen/">
+    <img alt="openupm" src="https://img.shields.io/npm/v/com.synth.texmapgen?label=openupm&registry_uri=https://package.openupm.com">
+  </a>
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue">
+  <a href="https://github.com/ibrahiimbas/synth-texture-map-generator/releases/latest">
+  <img alt="Latest Release" src="https://img.shields.io/github/v/release/ibrahiimbas/synth-texture-map-generator?label=version&color=blue">
+</a>
 </p>
 
 <p align="center">
@@ -52,7 +57,24 @@ Designed with URP (2D and 3D) in mind, and works especially well with stylized, 
 
 ## Installation
 
-### Option 1: Package Manager (Git URL)
+### Option 1: OpenUPM (Recommended)
+
+The package is available on the [OpenUPM](https://openupm.com/packages/com.synth.texmapgen/) registry. You can install it via [openupm-cli](https://github.com/openupm/openupm-cli):
+
+```bash
+openupm add com.synth.texmapgen
+```
+
+Or add the scoped registry manually in Unity:
+
+1. Open **Edit > Project Settings > Package Manager**.
+2. Under **Scoped Registries**, add a new entry:
+   - **Name:** `https://openupm.com`
+   - **URL:** `https://openupm.com`
+   - **Scope(s):** `com.synth`
+3. Open **Window > Package Manager**, select **My Registries** from the top-left dropdown, find **Synth Texture Map Generator**, and click **Install**.
+
+### Option 2: Package Manager (Git URL)
 
 1. Make sure [Git](https://git-scm.com/downloads) is installed on your computer. Unity needs it for Git packages.
 2. In Unity, open **Window > Package Manager**.
